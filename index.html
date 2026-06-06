@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soundarya P S | Portfolio</title>
+
+    <style>
+        :root {
+            --bg-color: #0b0b10;
+            --card-bg: rgba(25, 25, 32, 0.82);
+            --primary-color: #3b82f6;
+            --accent-color: #800000;
+            --text-main: #ffffff;
+            --text-muted: #b8b8c2;
+            --border-color: rgba(255, 255, 255, 0.12);
+            --blue-glow: rgba(59, 130, 246, 0.45);
+            --maroon-glow: rgba(128, 0, 0, 0.45);
+            --header-height: 72px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--accent-color);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        section {
+            padding: 80px 0;
+            scroll-margin-top: calc(var(--header-height) + 20px);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            color: var(--text-main);
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            width: 55%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+            bottom: -10px;
+            left: 0;
+            border-radius: 20px;
+            box-shadow: 0 0 12px var(--blue-glow);
+        }
+
+        /* HEADER */
+        header {
+            height: var(--header-height);
+            background: rgba(10, 10, 16, 0.88);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+        }
+
+        nav {
+            height: var(--header-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+            text-shadow: 0 0 12px var(--blue-glow);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 24px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            width: 0;
+            height: 2px;
+            left: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--blue-glow);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* HOME SECTION */
+        .hero {
+            min-height: calc(100vh - var(--header-height));
+            padding: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+
+            background:
+                radial-gradient(circle at 18% 25%, rgba(59, 130, 246, 0.18), transparent 28%),
+                radial-gradient(circle at 82% 70%, rgba(128, 0, 0, 0.22), transparent 28%),
+                linear-gradient(135deg, #070914, #13060b, #071827);
+            background-size: 160% 160%;
+            animation: heroBackgroundMove 16s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroBackgroundMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 45px 45px;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            filter: blur(65px);
+            opacity: 0.35;
+            pointer-events: none;
+            animation: glowFloat 12s ease-in-out infinite alternate;
+        }
+
+        .hero-glow.blue {
+            background: var(--primary-color);
+            top: 15%;
+            left: 10%;
+        }
+
+        .hero-glow.maroon {
+            background: var(--accent-color);
+            right: 10%;
+            bottom: 12%;
+            animation-delay: 2s;
+        }
+
+        @keyframes glowFloat {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+            to {
+                transform: translate(35px, -25px) scale(1.15);
+            }
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            opacity: 0.45;
+            box-shadow: 0 0 12px var(--blue-glow);
+            animation: particleFloat 10s ease-in-out infinite;
+        }
+
+        .particle.maroon {
+            background: var(--accent-color);
+            box-shadow: 0 0 12px var(--maroon-glow);
+        }
+
+        .particle:nth-child(1) { top: 18%; left: 12%; animation-duration: 12s; }
+        .particle:nth-child(2) { top: 30%; left: 72%; animation-duration: 14s; animation-delay: 1s; }
+        .particle:nth-child(3) { top: 66%; left: 18%; animation-duration: 13s; animation-delay: 2s; }
+        .particle:nth-child(4) { top: 76%; left: 84%; animation-duration: 15s; animation-delay: 1.5s; }
+        .particle:nth-child(5) { top: 45%; left: 45%; animation-duration: 11s; animation-delay: 0.5s; }
+        .particle:nth-child(6) { top: 22%; left: 88%; animation-duration: 16s; animation-delay: 2.5s; }
+        .particle:nth-child(7) { top: 82%; left: 38%; animation-duration: 13s; animation-delay: 1.2s; }
+        .particle:nth-child(8) { top: 12%; left: 52%; animation-duration: 17s; animation-delay: 0.8s; }
+        .particle:nth-child(9) { top: 58%; left: 63%; animation-duration: 12s; animation-delay: 2.2s; }
+        .particle:nth-child(10) { top: 38%; left: 26%; animation-duration: 15s; animation-delay: 1.7s; }
+
+        @keyframes particleFloat {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.28;
+            }
+            50% {
+                transform: translate(24px, -42px) scale(1.25);
+                opacity: 0.7;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero h1 {
+            font-size: 3.4rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            text-shadow: 0 0 25px rgba(59, 130, 246, 0.25);
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+            text-shadow: 0 0 18px var(--blue-glow);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            margin-bottom: 18px;
+        }
+
+        .location {
+            display: block;
+            color: #d57a7a;
+            font-weight: 600;
+            margin-bottom: 32px;
+            text-shadow: 0 0 12px var(--maroon-glow);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 32px;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: all 0.35s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,0.25),
+                transparent
+            );
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-color), #a00000);
+            color: var(--text-main);
+            box-shadow: 0 0 18px var(--maroon-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            background: linear-gradient(135deg, #9c0000, var(--primary-color));
+            box-shadow: 0 0 28px var(--blue-glow);
+            color: var(--text-main);
+        }
+
+        .btn-secondary {
+            margin-left: 12px;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+            box-shadow: 0 0 14px rgba(59, 130, 246, 0.22);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: var(--text-main);
+            transform: translateY(-4px);
+            box-shadow: 0 0 28px var(--blue-glow);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CARDS */
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            transition: all 0.35s ease;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(59, 130, 246, 0.6);
+            box-shadow:
+                0 14px 35px rgba(0, 0, 0, 0.35),
+                0 0 22px rgba(59, 130, 246, 0.22);
+        }
+
+        /* ABOUT */
+        .about-content {
+            padding: 40px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        /* EDUCATION */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .edu-card {
+            padding: 28px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .edu-card:hover {
+            border-left-color: var(--primary-color);
+        }
+
+        .edu-card h3 {
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .edu-card .year {
+            color: #d57a7a;
+            font-weight: bold;
+            font-size: 0.92rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .edu-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* SKILLS */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .skill-item {
+            background: rgba(25, 25, 32, 0.9);
+            border: 1px solid var(--border-color);
+            padding: 11px 22px;
+            border-radius: 24px;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            box-shadow: 0 0 18px rgba(59, 130, 246, 0.28);
+        }
+
+        /* PROJECTS */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            padding: 25px;
+        }
+
+        .project-card h3 {
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .year-tag {
+            font-size: 0.8rem;
+            color: #d57a7a;
+            background: rgba(128, 0, 0, 0.18);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 12px;
+            border: 1px solid rgba(128, 0, 0, 0.45);
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .project-links a {
+            margin-right: 18px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* CERTIFICATIONS */
+        .cert-list {
+            list-style: none;
+        }
+
+        .cert-list li {
+            background: var(--card-bg);
+            margin-bottom: 12px;
+            padding: 16px 18px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .cert-list li:hover {
+            transform: translateX(8px);
+            border-left-color: var(--accent-color);
+            color: var(--text-main);
+            box-shadow: 0 0 18px rgba(128, 0, 0, 0.25);
+        }
+
+        /* CONTACT */
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 45px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-text {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .contact-text p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 280px;
+            padding: 35px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 16px rgba(59, 130, 246, 0.25);
+        }
+
+        .form-group textarea {
+            height: 145px;
+            resize: vertical;
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(0, 0, 0, 0.85);
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .social-icons a {
+            color: var(--text-main);
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 12px var(--blue-glow);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.35rem;
+            }
+
+            .hero p {
+                font-size: 1.05rem;
+            }
+
+            .btn {
+                display: block;
+                width: fit-content;
+                margin: 12px auto;
+            }
+
+            .btn-secondary {
+                margin-left: auto;
+            }
+
+            .contact-wrapper {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo">Soundarya<span>.</span></a>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+
+        <div class="hero-glow blue"></div>
+        <div class="hero-glow maroon"></div>
+
+        <div class="hero-particles" aria-hidden="true">
+            <span class="particle"></span>
+            <span class="particle maroon"></span>
+            <span class="particle"></span>
+            <span class="particle maroon"></span>
+            <span class="particle"></span>
+            <span class="particle maroon"></span>
+            <span class="particle"></span>
+            <span class="particle maroon"></span>
+            <span class="particle"></span>
+            <span class="particle maroon"></span>
+        </div>
+
+        <div class="container">
+            <div class="hero-content">
+                <h1>Hi, I'm <span>Soundarya P S</span></h1>
+                <p>BCA Student | Aspiring Developer</p>
+                <span class="location">📍 Palakkad, Kerala, India</span>
+
+                <a href="#about" class="btn btn-primary">Know More</a>
+                <a href="#contact" class="btn btn-secondary">Contact</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content glass-card">
+                <p>
+                    I am a third-year BCA student at Yuvakshetra Institute of Management Studies.
+                    I am currently pursuing my degree and learning various aspects of computer applications,
+                    while gaining knowledge through academic learning and practical activities.
+                </p>
+                <p>
+                    I am dedicated to improving my knowledge in the field and building a strong foundation in technology.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="education-grid">
+                <div class="edu-card glass-card">
+                    <h3>Bachelor of Computer Applications (BCA)</h3>
+                    <span class="year">Ongoing - Yuvakshetra Institute of Management Studies</span>
+                    <p>
+                        Third Year Student. Focusing on computer applications, software development,
+                        and data management.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <ul class="skills-list">
+                <li class="skill-item">Python</li>
+                <li class="skill-item">Excel</li>
+                <li class="skill-item">C Programming</li>
+                <li class="skill-item">SQL</li>
+                <li class="skill-item">GIMP</li>
+                <li class="skill-item">AI Image Tools</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+
+                <div class="project-card glass-card">
+                    <span class="year-tag">Year 2026</span>
+                    <h3>Personal Portfolio Website</h3>
+                    <p>
+                        Designed and developed a responsive personal portfolio website to showcase skills,
+                        education, projects, and contact details.
+                    </p>
+                    <div class="project-links">
+                        <a href="#">Live Demo</a>
+                        <a href="#">Source Code</a>
+                    </div>
+                </div>
+
+                <div class="project-card glass-card">
+                    <span class="year-tag">Year 2026</span>
+                    <h3>AI Image Generation Project</h3>
+                    <p>
+                        Created an AI image generation project using AI tools for creative image output
+                        and digital design exploration.
+                    </p>
+                    <div class="project-links">
+                        <a href="#">Live Demo</a>
+                        <a href="#">Source Code</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <div class="container">
+            <h2 class="section-title">Certifications</h2>
+            <ul class="cert-list">
+                <li>GIMP Certification</li>
+                <li>Data Analytics Certification</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Me</h2>
+
+            <div class="contact-wrapper">
+                <div class="contact-text">
+                    <p>
+                        I am currently available for internships, academic projects, and learning opportunities.
+                        Feel free to reach out to me.
+                    </p>
+                    <br>
+                    <p><strong>Email:</strong> soundaryap152@gmail.com</p>
+                    <p><strong>Location:</strong> Palakkad, Kerala, India</p>
+                </div>
+
+                <div class="contact-form">
+                    <form action="mailto:soundaryap152@gmail.com" method="post" enctype="text/plain">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" name="name" required placeholder="Enter your name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" name="email" required placeholder="Enter your email">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Your Message</label>
+                            <textarea name="message" required placeholder="Enter your message"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Soundarya P S. All Rights Reserved.</p>
+            <div class="social-icons">
+                <a href="https://github.com/YourUsername" target="_blank">GitHub</a>
+                <a href="https://linkedin.com/in/YourUsername" target="_blank">LinkedIn</a>
+                <a href="mailto:soundaryap152@gmail.com">@soundarya</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
